@@ -1,6 +1,7 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Providers } from '@/components/Providers';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'react-hot-toast';
 import './globals.css';
@@ -60,6 +61,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
+          <Providers>
           {children}
           <Toaster
             position="top-right"
@@ -80,6 +82,7 @@ export default function RootLayout({
               },
             }}
           />
+          </Providers>
         </ThemeProvider>
       </body>
     </html>
