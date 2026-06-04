@@ -1,8 +1,6 @@
-// src/app/layout.tsx
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { Providers } from '@/components/Providers';
-import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'react-hot-toast';
 import './globals.css';
 
@@ -43,25 +41,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning  // Required for next-themes dark mode
+      suppressHydrationWarning
     >
       <body className="font-sans bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
-          <Providers>
+        <Providers>
           {children}
           <Toaster
             position="top-right"
@@ -82,8 +70,7 @@ export default function RootLayout({
               },
             }}
           />
-          </Providers>
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );

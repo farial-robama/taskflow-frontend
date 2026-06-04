@@ -1,4 +1,3 @@
-// src/store/slices/authSlice.ts
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { User } from '@/types/user.types';
 import { authApi } from '@/lib/api/auth.api';
@@ -9,6 +8,7 @@ interface AuthState {
   accessToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isSessionLoading: boolean;
   error: string | null;
 }
 
@@ -16,20 +16,15 @@ const initialState: AuthState = {
   user: null,
   accessToken: null,
   isAuthenticated: false,
-  isLoading: true,  // true on startup while we check session
+  isLoading: false,         // ← was true, now false
+  isSessionLoading: true,   // ← new flag for startup session check
   error: null,
 };
-
-// ===========================
-// ASYNC THUNKS
-// ===========================
-// Thunks are Redux's way of handling async operations
 
 export const checkAuthSession = createAsyncThunk(
   'auth/checkSession',
   async (_, { rejectWithValue }) => {
     try {
-      // Try to get a new access token using the stored refresh token (httpOnly cookie)
       const { accessToken } = await authApi.refreshToken();
       setAccessToken(accessToken);
       const user = await authApi.getMe();
@@ -100,9 +95,6 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
-// ===========================
-// SLICE
-// ===========================
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -115,6 +107,7 @@ const authSlice = createSlice({
       state.accessToken = action.payload.accessToken;
       state.isAuthenticated = true;
       state.isLoading = false;
+      state.isSessionLoading = false;
       state.error = null;
     },
     logout: (state) => {
@@ -122,6 +115,7 @@ const authSlice = createSlice({
       state.accessToken = null;
       state.isAuthenticated = false;
       state.isLoading = false;
+      state.isSessionLoading = false;
       state.error = null;
       setAccessToken(null);
     },
@@ -135,19 +129,19 @@ const authSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // checkAuthSession
+    // checkAuthSession — uses isSessionLoading, not isLoading
     builder
       .addCase(checkAuthSession.pending, (state) => {
-        state.isLoading = true;
+        state.isSessionLoading = true;
       })
       .addCase(checkAuthSession.fulfilled, (state, action) => {
         state.user = action.payload.user;
         state.accessToken = action.payload.accessToken;
         state.isAuthenticated = true;
-        state.isLoading = false;
+        state.isSessionLoading = false;
       })
       .addCase(checkAuthSession.rejected, (state) => {
-        state.isLoading = false;
+        state.isSessionLoading = false;
         state.isAuthenticated = false;
       });
 
@@ -168,7 +162,7 @@ const authSlice = createSlice({
         state.error = action.payload as string;
       });
 
-    // registerUser (same pattern)
+    // registerUser
     builder
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
