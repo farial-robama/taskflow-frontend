@@ -13,14 +13,14 @@ const mockTasks = [
     title: 'Design new user onboarding flow',
     status: 'in-progress',
     priority: 'high',
-    deadline: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),  // 2 days from now
+    deadline: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days from now
   },
   {
     _id: '2',
     title: 'Fix authentication bug in mobile app',
     status: 'todo',
     priority: 'urgent',
-    deadline: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),  // Yesterday (overdue)
+    deadline: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), // Yesterday (overdue)
   },
   {
     _id: '3',
@@ -54,8 +54,7 @@ export function RecentTasks() {
 
       <div className="space-y-3">
         {mockTasks.map((task) => {
-          const isOverdue =
-            task.status !== 'done' && new Date(task.deadline) < new Date();
+          const isOverdue = task.status !== 'done' && new Date(task.deadline) < new Date();
 
           return (
             <Link
@@ -89,9 +88,7 @@ export function RecentTasks() {
                   </Badge>
                   <div
                     className={`flex items-center gap-1 text-xs ${
-                      isOverdue
-                        ? 'text-red-500'
-                        : 'text-slate-400'
+                      isOverdue ? 'text-red-500' : 'text-slate-400'
                     }`}
                   >
                     <Clock size={11} />

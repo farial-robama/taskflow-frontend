@@ -2,49 +2,70 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { X, Calendar, Tag, AlertCircle } from 'lucide-react';
 import { Button, Input, Badge } from '@/components/ui';
 import { useCreateTask, useUpdateTask } from '@/hooks/useTasks';
 import { Task, CreateTaskInput } from '@/types/task.types';
-import { useState } from 'react';
+import { AIPrioritySuggester } from '@/components/tasks/AIPrioritySuggester';
 
 const formSchema = z.object({
-  title:       z.string().min(1, 'Title is required').max(200),
+  title: z.string().min(1, 'Title is required').max(200),
   description: z.string().max(10000).optional(),
-  status:      z.enum(['todo', 'in-progress', 'review', 'done']).default('todo'),
-  priority:    z.enum(['low', 'medium', 'high', 'urgent']).default('medium'),
-  deadline:    z.string().optional().nullable(),
-  tags:        z.string().optional(),
+  status: z.enum(['todo', 'in-progress', 'review', 'done']).default('todo'),
+  priority: z.enum(['low', 'medium', 'high', 'urgent']).default('medium'),
+  deadline: z.string().optional().nullable(),
+  tags: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
 
 interface TaskFormModalProps {
   workspaceId: string;
-  task?: Task;  // If provided, we're editing
+  task?: Task; // If provided, we're editing
   defaultStatus?: string;
   onClose: () => void;
 }
 
 export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: TaskFormModalProps) {
-  const isEditing     = !!task;
-  const createTask    = useCreateTask(workspaceId);
-  const updateTask    = useUpdateTask(workspaceId);
-  const overlayRef    = useRef<HTMLDivElement>(null);
+  const isEditing = !!task;
+  const createTask = useCreateTask(workspaceId);
+  const updateTask = useUpdateTask(workspaceId);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
-  const { register, handleSubmit, control, formState: { errors } } = useForm<FormData>({
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    formState: { errors },
+  } = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      title:       task?.title || '',
+      title: task?.title || '',
       description: task?.description || '',
-      status:      (task?.status || defaultStatus || 'todo') as any,
-      priority:    task?.priority || 'medium',
-      deadline:    task?.deadline ? new Date(task.deadline).toISOString().split('T')[0] : '',
-      tags:        task?.tags.join(', ') || '',
+      status: (task?.status || defaultStatus || 'todo') as any,
+      priority: task?.priority || 'medium',
+      deadline: task?.deadline ? new Date(task.deadline).toISOString().split('T')[0] : '',
+      tags: task?.tags.join(', ') || '',
     },
+  });
+
+  const watchedTitle = useWatch({
+    control,
+    name: 'title',
+  });
+
+  const watchedDescription = useWatch({
+    control,
+    name: 'description',
+  });
+
+  const watchedPriority = useWatch({
+    control,
+    name: 'priority',
   });
 
   // Close on Escape key
@@ -58,7 +79,10 @@ export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: Tas
 
   const onSubmit = async (data: FormData) => {
     const tags = data.tags
-      ? data.tags.split(',').map((t) => t.trim()).filter(Boolean)
+      ? data.tags
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
       : [];
 
     if (isEditing) {
@@ -66,11 +90,11 @@ export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: Tas
         {
           id: task._id,
           data: {
-            title:       data.title,
+            title: data.title,
             description: data.description,
-            status:      data.status,
-            priority:    data.priority,
-            deadline:    data.deadline ? new Date(data.deadline).toISOString() : null,
+            status: data.status,
+            priority: data.priority,
+            deadline: data.deadline ? new Date(data.deadline).toISOString() : null,
             tags,
           },
         },
@@ -79,12 +103,12 @@ export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: Tas
     } else {
       createTask.mutate(
         {
-          title:       data.title,
+          title: data.title,
           description: data.description,
-          status:      data.status,
-          priority:    data.priority,
+          status: data.status,
+          priority: data.priority,
           workspaceId,
-          deadline:    data.deadline ? new Date(data.deadline).toISOString() : null,
+          deadline: data.deadline ? new Date(data.deadline).toISOString() : null,
           tags,
         },
         { onSuccess: onClose }
@@ -98,7 +122,9 @@ export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: Tas
     <div
       ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
-      onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}
+      onClick={(e) => {
+        if (e.target === overlayRef.current) onClose();
+      }}
     >
       <div className="w-full max-w-lg bg-white dark:bg-slate-800 rounded-2xl shadow-modal animate-scale-in overflow-hidden">
         {/* Header */}
@@ -164,12 +190,24 @@ export function TaskFormModal({ workspaceId, task, defaultStatus, onClose }: Tas
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Priority
               </label>
+
               <select {...register('priority')} className="input-base">
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
                 <option value="high">High</option>
                 <option value="urgent">Urgent</option>
               </select>
+
+              {watchedTitle?.trim().length >= 5 && (
+                <div className="mt-3">
+                  <AIPrioritySuggester
+                    title={watchedTitle}
+                    description={watchedDescription || ''}
+                    currentPriority={watchedPriority}
+                    onAccept={(priority) => setValue('priority', priority as FormData['priority'])}
+                  />
+                </div>
+              )}
             </div>
           </div>
 

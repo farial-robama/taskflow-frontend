@@ -34,9 +34,7 @@ const actions = [
 export function QuickActions() {
   return (
     <div className="card p-5">
-      <h3 className="font-semibold text-slate-900 dark:text-white mb-4 text-sm">
-        Quick Actions
-      </h3>
+      <h3 className="font-semibold text-slate-900 dark:text-white mb-4 text-sm">Quick Actions</h3>
 
       <div className="space-y-2">
         {actions.map(({ label, icon: Icon, href, color }) => (

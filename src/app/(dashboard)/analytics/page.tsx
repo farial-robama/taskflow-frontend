@@ -18,12 +18,30 @@ const WORKSPACE_ID = 'YOUR_WORKSPACE_ID';
 export default function AnalyticsPage() {
   const [period, setPeriod] = useState<30 | 60 | 90>(30);
 
-  const overview    = useQuery({ queryKey: ['analytics', 'overview', WORKSPACE_ID], queryFn: () => analyticsApi.getOverview(WORKSPACE_ID) });
-  const daily       = useQuery({ queryKey: ['analytics', 'daily', WORKSPACE_ID, period], queryFn: () => analyticsApi.getDailyCompletions(WORKSPACE_ID, period) });
-  const members     = useQuery({ queryKey: ['analytics', 'members', WORKSPACE_ID], queryFn: () => analyticsApi.getMemberProductivity(WORKSPACE_ID) });
-  const weekly      = useQuery({ queryKey: ['analytics', 'weekly', WORKSPACE_ID], queryFn: () => analyticsApi.getWeeklyTrend(WORKSPACE_ID) });
-  const tags        = useQuery({ queryKey: ['analytics', 'tags', WORKSPACE_ID], queryFn: () => analyticsApi.getTagUsage(WORKSPACE_ID) });
-  const score       = useQuery({ queryKey: ['analytics', 'score', WORKSPACE_ID], queryFn: () => analyticsApi.getProductivityScore(WORKSPACE_ID) });
+  const overview = useQuery({
+    queryKey: ['analytics', 'overview', WORKSPACE_ID],
+    queryFn: () => analyticsApi.getOverview(WORKSPACE_ID),
+  });
+  const daily = useQuery({
+    queryKey: ['analytics', 'daily', WORKSPACE_ID, period],
+    queryFn: () => analyticsApi.getDailyCompletions(WORKSPACE_ID, period),
+  });
+  const members = useQuery({
+    queryKey: ['analytics', 'members', WORKSPACE_ID],
+    queryFn: () => analyticsApi.getMemberProductivity(WORKSPACE_ID),
+  });
+  const weekly = useQuery({
+    queryKey: ['analytics', 'weekly', WORKSPACE_ID],
+    queryFn: () => analyticsApi.getWeeklyTrend(WORKSPACE_ID),
+  });
+  const tags = useQuery({
+    queryKey: ['analytics', 'tags', WORKSPACE_ID],
+    queryFn: () => analyticsApi.getTagUsage(WORKSPACE_ID),
+  });
+  const score = useQuery({
+    queryKey: ['analytics', 'score', WORKSPACE_ID],
+    queryFn: () => analyticsApi.getProductivityScore(WORKSPACE_ID),
+  });
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -59,14 +77,24 @@ export default function AnalyticsPage() {
       {/* 2-column grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <DailyCompletionsChart data={daily.data || []} isLoading={daily.isLoading} period={period} />
+          <DailyCompletionsChart
+            data={daily.data || []}
+            isLoading={daily.isLoading}
+            period={period}
+          />
         </div>
-        <StatusDonutChart data={overview.data?.statusDistribution || []} isLoading={overview.isLoading} />
+        <StatusDonutChart
+          data={overview.data?.statusDistribution || []}
+          isLoading={overview.isLoading}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <WeeklyTrendChart data={weekly.data || []} isLoading={weekly.isLoading} />
-        <PriorityBarChart data={overview.data?.priorityDistribution || []} isLoading={overview.isLoading} />
+        <PriorityBarChart
+          data={overview.data?.priorityDistribution || []}
+          isLoading={overview.isLoading}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

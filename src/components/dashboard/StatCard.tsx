@@ -19,21 +19,39 @@ interface StatCardProps {
 }
 
 const colorConfig: Record<CardColor, { icon: string; bg: string; ring: string }> = {
-  indigo:  { icon: 'text-indigo-600 dark:text-indigo-400',  bg: 'bg-indigo-50 dark:bg-indigo-500/10',  ring: 'ring-indigo-200 dark:ring-indigo-500/20'  },
-  amber:   { icon: 'text-amber-600 dark:text-amber-400',   bg: 'bg-amber-50 dark:bg-amber-500/10',    ring: 'ring-amber-200 dark:ring-amber-500/20'    },
-  emerald: { icon: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-500/10', ring: 'ring-emerald-200 dark:ring-emerald-500/20' },
-  red:     { icon: 'text-red-600 dark:text-red-400',      bg: 'bg-red-50 dark:bg-red-500/10',        ring: 'ring-red-200 dark:ring-red-500/20'        },
-  blue:    { icon: 'text-blue-600 dark:text-blue-400',    bg: 'bg-blue-50 dark:bg-blue-500/10',      ring: 'ring-blue-200 dark:ring-blue-500/20'      },
-  purple:  { icon: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-500/10',  ring: 'ring-purple-200 dark:ring-purple-500/20'  },
+  indigo: {
+    icon: 'text-indigo-600 dark:text-indigo-400',
+    bg: 'bg-indigo-50 dark:bg-indigo-500/10',
+    ring: 'ring-indigo-200 dark:ring-indigo-500/20',
+  },
+  amber: {
+    icon: 'text-amber-600 dark:text-amber-400',
+    bg: 'bg-amber-50 dark:bg-amber-500/10',
+    ring: 'ring-amber-200 dark:ring-amber-500/20',
+  },
+  emerald: {
+    icon: 'text-emerald-600 dark:text-emerald-400',
+    bg: 'bg-emerald-50 dark:bg-emerald-500/10',
+    ring: 'ring-emerald-200 dark:ring-emerald-500/20',
+  },
+  red: {
+    icon: 'text-red-600 dark:text-red-400',
+    bg: 'bg-red-50 dark:bg-red-500/10',
+    ring: 'ring-red-200 dark:ring-red-500/20',
+  },
+  blue: {
+    icon: 'text-blue-600 dark:text-blue-400',
+    bg: 'bg-blue-50 dark:bg-blue-500/10',
+    ring: 'ring-blue-200 dark:ring-blue-500/20',
+  },
+  purple: {
+    icon: 'text-purple-600 dark:text-purple-400',
+    bg: 'bg-purple-50 dark:bg-purple-500/10',
+    ring: 'ring-purple-200 dark:ring-purple-500/20',
+  },
 };
 
-export function StatCard({
-  title,
-  value,
-  icon: Icon,
-  color = 'indigo',
-  trend,
-}: StatCardProps) {
+export function StatCard({ title, value, icon: Icon, color = 'indigo', trend }: StatCardProps) {
   const colors = colorConfig[color];
 
   return (
@@ -51,9 +69,7 @@ export function StatCard({
       </div>
 
       {/* Value */}
-      <p className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-        {value}
-      </p>
+      <p className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{value}</p>
 
       {/* Trend */}
       {trend && (
@@ -66,11 +82,7 @@ export function StatCard({
                 : 'text-red-500 dark:text-red-400'
             )}
           >
-            {trend.isPositive ? (
-              <TrendingUp size={12} />
-            ) : (
-              <TrendingDown size={12} />
-            )}
+            {trend.isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
             {trend.value}%
           </span>
           <span className="text-xs text-slate-400">{trend.label}</span>

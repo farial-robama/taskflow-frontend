@@ -5,17 +5,17 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recha
 import { Skeleton } from '@/components/ui/Skeleton';
 
 const STATUS_COLORS: Record<string, string> = {
-  'todo':        '#94a3b8',
+  todo: '#94a3b8',
   'in-progress': '#f59e0b',
-  'review':      '#a855f7',
-  'done':        '#10b981',
+  review: '#a855f7',
+  done: '#10b981',
 };
 
 const STATUS_LABELS: Record<string, string> = {
-  'todo':        'To Do',
+  todo: 'To Do',
   'in-progress': 'In Progress',
-  'review':      'Review',
-  'done':        'Done',
+  review: 'Review',
+  done: 'Done',
 };
 
 interface StatusDonutChartProps {
@@ -27,15 +27,23 @@ export function StatusDonutChart({ data, isLoading }: StatusDonutChartProps) {
   const total = data.reduce((sum, d) => sum + d.count, 0);
 
   const chartData = data.map((d) => ({
-    name:  STATUS_LABELS[d.status] || d.status,
+    name: STATUS_LABELS[d.status] || d.status,
     value: d.count,
     color: STATUS_COLORS[d.status] || '#94a3b8',
-    pct:   total > 0 ? Math.round((d.count / total) * 100) : 0,
+    pct: total > 0 ? Math.round((d.count / total) * 100) : 0,
   }));
 
   const CustomLabel = ({ cx, cy }: any) => (
     <>
-      <text x={cx} y={cy - 8} textAnchor="middle" fill="#0f172a" className="dark:fill-white" fontSize={28} fontWeight={700}>
+      <text
+        x={cx}
+        y={cy - 8}
+        textAnchor="middle"
+        fill="#0f172a"
+        className="dark:fill-white"
+        fontSize={28}
+        fontWeight={700}
+      >
         {total}
       </text>
       <text x={cx} y={cy + 14} textAnchor="middle" fill="#94a3b8" fontSize={12}>
@@ -67,11 +75,7 @@ export function StatusDonutChart({ data, isLoading }: StatusDonutChartProps) {
               label={CustomLabel}
             >
               {chartData.map((entry, i) => (
-                <Cell
-                  key={i}
-                  fill={entry.color}
-                  stroke="none"
-                />
+                <Cell key={i} fill={entry.color} stroke="none" />
               ))}
             </Pie>
             <Tooltip

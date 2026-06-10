@@ -4,8 +4,15 @@
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
-  LayoutDashboard, CheckSquare, Kanban, BarChart3,
-  Users, Settings, ChevronLeft, LogOut, Plus,
+  LayoutDashboard,
+  CheckSquare,
+  Kanban,
+  BarChart3,
+  Users,
+  Settings,
+  ChevronLeft,
+  LogOut,
+  Plus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -15,12 +22,12 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
 const navItems = [
-  { href: '/dashboard',  icon: LayoutDashboard, label: 'Dashboard'  },
-  { href: '/tasks',      icon: CheckSquare,     label: 'My Tasks'    },
-  { href: '/kanban',     icon: Kanban,          label: 'Kanban Board' },
-  { href: '/analytics',  icon: BarChart3,       label: 'Analytics'   },
-  { href: '/team',       icon: Users,           label: 'Team'         },
-  { href: '/settings',   icon: Settings,        label: 'Settings'     },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/tasks', icon: CheckSquare, label: 'My Tasks' },
+  { href: '/kanban', icon: Kanban, label: 'Kanban Board' },
+  { href: '/analytics', icon: BarChart3, label: 'Analytics' },
+  { href: '/team', icon: Users, label: 'Team' },
+  { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 interface SidebarProps {
@@ -44,11 +51,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {/* Mobile overlay */}
       {isOpen && (
-        <div
-          className="fixed inset-0 z-20 bg-black/50 lg:hidden"
-          onClick={onClose}
-          aria-hidden
-        />
+        <div className="fixed inset-0 z-20 bg-black/50 lg:hidden" onClick={onClose} aria-hidden />
       )}
 
       {/* Sidebar */}
@@ -62,7 +65,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           // Mobile: slide in/out
           isOpen ? 'translate-x-0' : '-translate-x-full',
           // Desktop: always visible
-          'lg:translate-x-0 lg:static lg:z-auto',
+          'lg:translate-x-0 lg:static lg:z-auto'
         )}
       >
         {/* Header */}
@@ -87,9 +90,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         {/* New Task Button */}
         <div className="px-3 py-3">
-          <button className="w-full flex items-center justify-center gap-2 py-2 px-3
+          <button
+            className="w-full flex items-center justify-center gap-2 py-2 px-3
                              bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium
-                             rounded-lg transition-colors shadow-sm shadow-indigo-500/20">
+                             rounded-lg transition-colors shadow-sm shadow-indigo-500/20"
+          >
             <Plus size={16} />
             New Task
           </button>
@@ -104,7 +109,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               <Link
                 key={href}
                 href={href}
-                onClick={() => onClose()}  // Close sidebar on mobile when nav item clicked
+                onClick={() => onClose()} // Close sidebar on mobile when nav item clicked
                 className={cn(
                   'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
                   'transition-all duration-150',

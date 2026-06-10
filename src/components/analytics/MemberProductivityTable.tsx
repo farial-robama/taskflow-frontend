@@ -15,7 +15,13 @@ interface Member {
   completionRate: number;
 }
 
-export function MemberProductivityTable({ data, isLoading }: { data: Member[]; isLoading: boolean }) {
+export function MemberProductivityTable({
+  data,
+  isLoading,
+}: {
+  data: Member[];
+  isLoading: boolean;
+}) {
   return (
     <div className="card p-5">
       <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-5">
@@ -56,7 +62,9 @@ export function MemberProductivityTable({ data, isLoading }: { data: Member[]; i
                     </div>
                   </td>
                   <td className="py-3 text-center text-slate-500">{member.totalAssigned}</td>
-                  <td className="py-3 text-center text-emerald-600 font-medium">{member.completed}</td>
+                  <td className="py-3 text-center text-emerald-600 font-medium">
+                    {member.completed}
+                  </td>
                   <td className="py-3 text-center text-red-500">{member.overdue}</td>
                   <td className="py-3 text-right">
                     <div className="flex items-center justify-end gap-2">

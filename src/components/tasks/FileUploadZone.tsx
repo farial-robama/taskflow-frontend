@@ -17,7 +17,7 @@ interface FileUploadZoneProps {
 export function FileUploadZone({ taskId, workspaceId, attachments }: FileUploadZoneProps) {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const upload   = useUploadAttachment(taskId, workspaceId);
+  const upload = useUploadAttachment(taskId, workspaceId);
   const deleteAtt = useDeleteAttachment(taskId, workspaceId);
 
   const handleFiles = (files: FileList | null) => {
@@ -47,7 +47,10 @@ export function FileUploadZone({ taskId, workspaceId, attachments }: FileUploadZ
     <div className="space-y-3">
       {/* Drop zone */}
       <div
-        onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={onDrop}
         onClick={() => inputRef.current?.click()}
@@ -74,7 +77,8 @@ export function FileUploadZone({ taskId, workspaceId, attachments }: FileUploadZ
           <div className="flex flex-col items-center gap-2">
             <Upload size={24} className="text-slate-400" />
             <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-              Drop files here or <span className="text-indigo-600 dark:text-indigo-400">browse</span>
+              Drop files here or{' '}
+              <span className="text-indigo-600 dark:text-indigo-400">browse</span>
             </p>
             <p className="text-xs text-slate-400">Images, PDFs, docs — max 10MB each</p>
           </div>
@@ -89,9 +93,16 @@ export function FileUploadZone({ taskId, workspaceId, attachments }: FileUploadZ
             const isImage = att.mimetype.startsWith('image/');
 
             return (
-              <div key={att.publicId} className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 group">
+              <div
+                key={att.publicId}
+                className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 group"
+              >
                 {isImage ? (
-                  <img src={att.url} alt={att.filename} className="w-10 h-10 rounded-lg object-cover shrink-0" />
+                  <img
+                    src={att.url}
+                    alt={att.filename}
+                    className="w-10 h-10 rounded-lg object-cover shrink-0"
+                  />
                 ) : (
                   <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center shrink-0">
                     <Icon size={18} className="text-slate-500" />

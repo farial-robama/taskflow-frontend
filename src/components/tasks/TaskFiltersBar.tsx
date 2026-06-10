@@ -44,7 +44,12 @@ const SORT_OPTIONS = [
   { label: 'Title A-Z', value: 'title:asc' },
 ];
 
-function FilterSelect({ value, options, onChange, className }: {
+function FilterSelect({
+  value,
+  options,
+  onChange,
+  className,
+}: {
   value: string;
   options: { label: string; value: string }[];
   onChange: (v: string) => void;
@@ -58,22 +63,35 @@ function FilterSelect({ value, options, onChange, className }: {
         className="appearance-none h-9 pl-3 pr-8 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 cursor-pointer"
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value}>{o.label}</option>
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
         ))}
       </select>
-      <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+      <ChevronDown
+        size={14}
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+      />
     </div>
   );
 }
 
-export function TaskFiltersBar({ filters, searchValue, onSearchChange, onFilterChange }: TaskFiltersBarProps) {
+export function TaskFiltersBar({
+  filters,
+  searchValue,
+  onSearchChange,
+  onFilterChange,
+}: TaskFiltersBarProps) {
   const hasActiveFilters = filters.status || filters.priority || filters.deadline || searchValue;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Search */}
       <div className="relative flex-1 min-w-48">
-        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        <Search
+          size={15}
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+        />
         <input
           type="search"
           placeholder="Search tasks..."
@@ -112,7 +130,12 @@ export function TaskFiltersBar({ filters, searchValue, onSearchChange, onFilterC
         <button
           onClick={() => {
             onSearchChange('');
-            onFilterChange({ status: undefined, priority: undefined, deadline: undefined, sortBy: 'createdAt:desc' });
+            onFilterChange({
+              status: undefined,
+              priority: undefined,
+              deadline: undefined,
+              sortBy: 'createdAt:desc',
+            });
           }}
           className="h-9 px-3 flex items-center gap-1.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors"
         >

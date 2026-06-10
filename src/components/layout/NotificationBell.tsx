@@ -19,9 +19,7 @@ import toast from 'react-hot-toast';
 
 export function NotificationBell() {
   const dispatch = useAppDispatch();
-  const { notifications, unreadCount, isLoading } = useAppSelector(
-    (s) => s.notifications
-  );
+  const { notifications, unreadCount, isLoading } = useAppSelector((s) => s.notifications);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const { onEvent } = useSocket();
@@ -88,7 +86,6 @@ export function NotificationBell() {
       {/* Dropdown panel */}
       {open && (
         <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-modal z-50 overflow-hidden animate-scale-in">
-
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-700">
             <h3 className="font-semibold text-slate-900 dark:text-white text-sm">
@@ -142,14 +139,19 @@ export function NotificationBell() {
                 >
                   {/* Unread dot */}
                   <div className="mt-1.5 shrink-0">
-                    <div className={`w-2 h-2 rounded-full ${!n.isRead ? 'bg-indigo-500' : 'bg-transparent'}`} />
+                    <div
+                      className={`w-2 h-2 rounded-full ${!n.isRead ? 'bg-indigo-500' : 'bg-transparent'}`}
+                    />
                   </div>
 
                   {/* Content */}
                   <Link
                     href={n.link || '#'}
                     className="flex-1 min-w-0"
-                    onClick={() => { handleMarkRead(n._id); setOpen(false); }}
+                    onClick={() => {
+                      handleMarkRead(n._id);
+                      setOpen(false);
+                    }}
                   >
                     <p className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug">
                       {n.title}

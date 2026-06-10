@@ -48,10 +48,7 @@ export function formatRelativeTime(dateString: string | Date): string {
 /**
  * isOverdue — check if a task deadline has passed
  */
-export function isOverdue(
-  deadline: string | Date | null | undefined,
-  status: string
-): boolean {
+export function isOverdue(deadline: string | Date | null | undefined, status: string): boolean {
   if (!deadline || status === 'done') return false;
   return isPast(new Date(deadline));
 }

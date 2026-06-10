@@ -16,12 +16,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:   'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 active:bg-indigo-800',
-  secondary: 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200',
-  outline:   'border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200',
-  ghost:     'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400',
-  danger:    'bg-red-500 hover:bg-red-600 text-white shadow-sm active:bg-red-700',
-  success:   'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm active:bg-emerald-700',
+  primary:
+    'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 active:bg-indigo-800',
+  secondary:
+    'bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200',
+  outline:
+    'border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200',
+  ghost: 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400',
+  danger: 'bg-red-500 hover:bg-red-600 text-white shadow-sm active:bg-red-700',
+  success: 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm active:bg-emerald-700',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -64,11 +67,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         {...props}
       >
-        {isLoading ? (
-          <Loader2 size={14} className="animate-spin" />
-        ) : (
-          leftIcon
-        )}
+        {isLoading ? <Loader2 size={14} className="animate-spin" /> : leftIcon}
         {children}
         {!isLoading && rightIcon}
       </button>

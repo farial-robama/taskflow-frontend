@@ -48,7 +48,7 @@ export function useRealtimeTasks(workspaceId: string) {
           if (!old?.tasks) return old;
           return {
             ...old,
-            tasks: old.tasks.map((t: Task) => t._id === task._id ? task : t),
+            tasks: old.tasks.map((t: Task) => (t._id === task._id ? task : t)),
           };
         }
       );

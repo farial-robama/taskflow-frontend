@@ -15,11 +15,11 @@ interface AvatarProps {
 }
 
 const sizeConfig: Record<AvatarSize, { container: string; text: string; img: number }> = {
-  xs: { container: 'w-6 h-6',  text: 'text-[10px]', img: 24  },
-  sm: { container: 'w-8 h-8',  text: 'text-xs',     img: 32  },
-  md: { container: 'w-10 h-10', text: 'text-sm',    img: 40  },
-  lg: { container: 'w-12 h-12', text: 'text-base',  img: 48  },
-  xl: { container: 'w-16 h-16', text: 'text-lg',    img: 64  },
+  xs: { container: 'w-6 h-6', text: 'text-[10px]', img: 24 },
+  sm: { container: 'w-8 h-8', text: 'text-xs', img: 32 },
+  md: { container: 'w-10 h-10', text: 'text-sm', img: 40 },
+  lg: { container: 'w-12 h-12', text: 'text-base', img: 48 },
+  xl: { container: 'w-16 h-16', text: 'text-lg', img: 64 },
 };
 
 export function Avatar({
@@ -53,9 +53,7 @@ export function Avatar({
             className="w-full h-full object-cover"
           />
         ) : (
-          <span className={cn(text, 'font-semibold text-white select-none')}>
-            {initials}
-          </span>
+          <span className={cn(text, 'font-semibold text-white select-none')}>{initials}</span>
         )}
       </div>
 

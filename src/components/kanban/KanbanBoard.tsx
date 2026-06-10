@@ -2,11 +2,7 @@
 'use client';
 
 import { useState, useCallback, useMemo } from 'react';
-import {
-  DragDropContext,
-  DropResult,
-  DragStart,
-} from '@hello-pangea/dnd';
+import { DragDropContext, DropResult, DragStart } from '@hello-pangea/dnd';
 import { KanbanColumn } from './KanbanColumn';
 import { useTasks } from '@/hooks/useTasks';
 import { tasksApi } from '@/lib/api/tasks.api';
@@ -21,10 +17,15 @@ export const COLUMNS: {
   color: string;
   dotColor: string;
 }[] = [
-  { id: 'todo',        label: 'To Do',       color: 'border-t-slate-400',   dotColor: 'bg-slate-400'   },
-  { id: 'in-progress', label: 'In Progress', color: 'border-t-amber-400',   dotColor: 'bg-amber-400'   },
-  { id: 'review',      label: 'Review',      color: 'border-t-purple-400',  dotColor: 'bg-purple-400'  },
-  { id: 'done',        label: 'Done',        color: 'border-t-emerald-500', dotColor: 'bg-emerald-500' },
+  { id: 'todo', label: 'To Do', color: 'border-t-slate-400', dotColor: 'bg-slate-400' },
+  {
+    id: 'in-progress',
+    label: 'In Progress',
+    color: 'border-t-amber-400',
+    dotColor: 'bg-amber-400',
+  },
+  { id: 'review', label: 'Review', color: 'border-t-purple-400', dotColor: 'bg-purple-400' },
+  { id: 'done', label: 'Done', color: 'border-t-emerald-500', dotColor: 'bg-emerald-500' },
 ];
 
 interface KanbanBoardProps {
@@ -32,7 +33,7 @@ interface KanbanBoardProps {
 }
 
 export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
-  const queryClient  = useQueryClient();
+  const queryClient = useQueryClient();
   const [draggingId, setDraggingId] = useState<string | null>(null);
 
   // Fetch ALL tasks (no status filter) for the workspace
@@ -46,10 +47,10 @@ export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
   // Group tasks by status
   const columns = useMemo(() => {
     const grouped: Record<TaskStatus, Task[]> = {
-      'todo': [],
+      todo: [],
       'in-progress': [],
-      'review': [],
-      'done': [],
+      review: [],
+      done: [],
     };
 
     allTasks.forEach((task) => {
@@ -82,23 +83,19 @@ export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
       if (!destination) return;
 
       // Dropped in exactly the same position
-      if (
-        destination.droppableId === source.droppableId &&
-        destination.index === source.index
-      ) return;
+      if (destination.droppableId === source.droppableId && destination.index === source.index)
+        return;
 
       const sourceStatus = source.droppableId as TaskStatus;
-      const destStatus   = destination.droppableId as TaskStatus;
-      const destIndex    = destination.index;
+      const destStatus = destination.droppableId as TaskStatus;
+      const destIndex = destination.index;
 
       // Get destination column tasks
       const destTasks = [...(columns[destStatus] ?? [])];
 
       // Remove task from source if cross-column move
       const sourceTasks =
-        sourceStatus === destStatus
-          ? destTasks
-          : [...(columns[sourceStatus] ?? [])];
+        sourceStatus === destStatus ? destTasks : [...(columns[sourceStatus] ?? [])];
 
       // Find the task being dragged
       const taskBeingMoved = allTasks.find((t) => t._id === draggableId);
@@ -107,9 +104,7 @@ export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
       // ── CALCULATE NEW ORDER ───────────────────────────────────
       // Get tasks in destination column (excluding the moved task if same column)
       const filteredDest =
-        sourceStatus === destStatus
-          ? destTasks.filter((t) => t._id !== draggableId)
-          : destTasks;
+        sourceStatus === destStatus ? destTasks.filter((t) => t._id !== draggableId) : destTasks;
 
       let newOrder: number;
 
@@ -124,7 +119,7 @@ export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
       } else {
         // Inserting between two tasks
         const before = filteredDest[destIndex - 1]?.order ?? 0;
-        const after  = filteredDest[destIndex]?.order ?? before + 2000;
+        const after = filteredDest[destIndex]?.order ?? before + 2000;
         newOrder = (before + after) / 2;
       }
 
@@ -137,9 +132,7 @@ export function KanbanBoard({ workspaceId }: KanbanBoardProps) {
           return {
             ...old,
             tasks: old.tasks.map((t: Task) =>
-              t._id === draggableId
-                ? { ...t, status: destStatus, order: newOrder }
-                : t
+              t._id === draggableId ? { ...t, status: destStatus, order: newOrder } : t
             ),
           };
         }
@@ -186,7 +179,10 @@ function KanbanSkeleton() {
         <div key={i} className="w-72 shrink-0">
           <div className="h-10 bg-slate-200 dark:bg-slate-700 rounded-xl mb-3 animate-pulse" />
           {[...Array(3)].map((_, j) => (
-            <div key={j} className="h-28 bg-white dark:bg-slate-800 rounded-xl mb-2 animate-pulse border border-slate-200 dark:border-slate-700" />
+            <div
+              key={j}
+              className="h-28 bg-white dark:bg-slate-800 rounded-xl mb-2 animate-pulse border border-slate-200 dark:border-slate-700"
+            />
           ))}
         </div>
       ))}

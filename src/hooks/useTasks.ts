@@ -1,7 +1,10 @@
 // src/hooks/useTasks.ts
 import {
-  useQuery, useMutation, useQueryClient,
-  UseQueryResult, UseMutationResult,
+  useQuery,
+  useMutation,
+  useQueryClient,
+  UseQueryResult,
+  UseMutationResult,
 } from '@tanstack/react-query';
 import { tasksApi } from '@/lib/api/tasks.api';
 import { Task, TaskFilters, CreateTaskInput, UpdateTaskInput } from '@/types/task.types';
@@ -9,18 +12,18 @@ import toast from 'react-hot-toast';
 
 // Query key factory — centralizes cache key management
 export const taskKeys = {
-  all:      (workspaceId: string)             => ['tasks', workspaceId] as const,
+  all: (workspaceId: string) => ['tasks', workspaceId] as const,
   filtered: (workspaceId: string, f: TaskFilters) => ['tasks', workspaceId, f] as const,
-  detail:   (id: string)                      => ['tasks', 'detail', id] as const,
-  stats:    (workspaceId: string)             => ['tasks', 'stats', workspaceId] as const,
+  detail: (id: string) => ['tasks', 'detail', id] as const,
+  stats: (workspaceId: string) => ['tasks', 'stats', workspaceId] as const,
 };
 
 // ─── GET ALL TASKS ────────────────────────────────────────────
 export function useTasks(filters: TaskFilters): UseQueryResult<any> {
   return useQuery({
     queryKey: taskKeys.filtered(filters.workspaceId, filters),
-    queryFn:  () => tasksApi.getTasks(filters),
-    enabled:  !!filters.workspaceId,
+    queryFn: () => tasksApi.getTasks(filters),
+    enabled: !!filters.workspaceId,
     staleTime: 1000 * 30, // 30 seconds
     select: (data) => data.data,
   });
@@ -30,8 +33,8 @@ export function useTasks(filters: TaskFilters): UseQueryResult<any> {
 export function useTask(taskId: string) {
   return useQuery({
     queryKey: taskKeys.detail(taskId),
-    queryFn:  () => tasksApi.getTaskById(taskId),
-    enabled:  !!taskId,
+    queryFn: () => tasksApi.getTaskById(taskId),
+    enabled: !!taskId,
     staleTime: 1000 * 60, // 1 minute
   });
 }

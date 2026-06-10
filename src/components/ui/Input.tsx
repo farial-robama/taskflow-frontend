@@ -8,24 +8,11 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hint?: string;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
-  rightElement?: ReactNode;  // For buttons inside input (like show/hide password)
+  rightElement?: ReactNode; // For buttons inside input (like show/hide password)
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  (
-    {
-      className,
-      label,
-      error,
-      hint,
-      leftIcon,
-      rightIcon,
-      rightElement,
-      id,
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, label, error, hint, leftIcon, rightIcon, rightElement, id, ...props }, ref) => {
     const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
 
     return (
@@ -37,7 +24,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           >
             {label}
             {props.required && (
-              <span className="text-red-500 ml-1" aria-hidden>*</span>
+              <span className="text-red-500 ml-1" aria-hidden>
+                *
+              </span>
             )}
           </label>
         )}
@@ -80,15 +69,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {error && (
           <p className="text-xs text-red-500 flex items-center gap-1">
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5 shrink-0">
-              <path fillRule="evenodd" d="M8 15A7 7 0 108 1a7 7 0 000 14zm0-2a5 5 0 100-10 5 5 0 000 10zm-.75-5.25a.75.75 0 011.5 0v2a.75.75 0 01-1.5 0v-2zm.75-3.25a.75.75 0 100 1.5.75.75 0 000-1.5z" />
+              <path
+                fillRule="evenodd"
+                d="M8 15A7 7 0 108 1a7 7 0 000 14zm0-2a5 5 0 100-10 5 5 0 000 10zm-.75-5.25a.75.75 0 011.5 0v2a.75.75 0 01-1.5 0v-2zm.75-3.25a.75.75 0 100 1.5.75.75 0 000-1.5z"
+              />
             </svg>
             {error}
           </p>
         )}
 
-        {hint && !error && (
-          <p className="text-xs text-slate-400">{hint}</p>
-        )}
+        {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
       </div>
     );
   }

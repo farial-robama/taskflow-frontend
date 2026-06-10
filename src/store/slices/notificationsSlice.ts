@@ -14,9 +14,8 @@ const initialState: NotificationsState = {
   isLoading: false,
 };
 
-export const fetchNotifications = createAsyncThunk(
-  'notifications/fetch',
-  async () => notificationsApi.getNotifications()
+export const fetchNotifications = createAsyncThunk('notifications/fetch', async () =>
+  notificationsApi.getNotifications()
 );
 
 const notificationsSlice = createSlice({
@@ -44,14 +43,17 @@ const notificationsSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchNotifications.pending, (state) => { state.isLoading = true; })
+      .addCase(fetchNotifications.pending, (state) => {
+        state.isLoading = true;
+      })
       .addCase(fetchNotifications.fulfilled, (state, action) => {
         state.notifications = action.payload.notifications;
-        state.unreadCount   = action.payload.unreadCount;
-        state.isLoading     = false;
+        state.unreadCount = action.payload.unreadCount;
+        state.isLoading = false;
       });
   },
 });
 
-export const { addNotification, markRead, markAllRead, removeNotification } = notificationsSlice.actions;
+export const { addNotification, markRead, markAllRead, removeNotification } =
+  notificationsSlice.actions;
 export default notificationsSlice.reducer;

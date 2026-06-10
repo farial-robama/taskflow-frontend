@@ -1,4 +1,4 @@
-// src/middleware.ts 
+// src/middleware.ts
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -6,14 +6,7 @@ import type { NextRequest } from 'next/server';
 const authRoutes = ['/login', '/register', '/forgot-password'];
 
 // Routes that require authentication
-const protectedRoutes = [
-  '/dashboard',
-  '/tasks',
-  '/kanban',
-  '/analytics',
-  '/team',
-  '/settings',
-];
+const protectedRoutes = ['/dashboard', '/tasks', '/kanban', '/analytics', '/team', '/settings'];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -23,13 +16,11 @@ export function middleware(request: NextRequest) {
   const hasRefreshToken = request.cookies.has('refreshToken');
 
   // If accessing a protected route without being logged in → redirect to login
-  const isProtectedRoute = protectedRoutes.some((route) =>
-    pathname.startsWith(route)
-  );
+  const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
   if (isProtectedRoute && !hasRefreshToken) {
     const loginUrl = new URL('/login', request.url);
-    loginUrl.searchParams.set('redirect', pathname);  // Remember where they were going
+    loginUrl.searchParams.set('redirect', pathname); // Remember where they were going
     return NextResponse.redirect(loginUrl);
   }
 
@@ -45,7 +36,5 @@ export function middleware(request: NextRequest) {
 
 // Only run middleware on specific paths (performance optimization)
 export const config = {
-  matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|public).*)',
-  ],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|public).*)'],
 };

@@ -8,9 +8,7 @@ export function TagCloud({ data, isLoading }: { data: any[]; isLoading: boolean 
 
   return (
     <div className="card p-5">
-      <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-4">
-        Popular Tags
-      </h3>
+      <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-4">Popular Tags</h3>
       {isLoading ? (
         <Skeleton className="h-32 w-full rounded-xl" />
       ) : data.length === 0 ? (

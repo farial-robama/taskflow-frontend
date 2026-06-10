@@ -16,8 +16,8 @@ const initialState: AuthState = {
   user: null,
   accessToken: null,
   isAuthenticated: false,
-  isLoading: false,         // ← was true, now false
-  isSessionLoading: true,   // ← new flag for startup session check
+  isLoading: false, // ← was true, now false
+  isSessionLoading: true, // ← new flag for startup session check
   error: null,
 };
 
@@ -37,10 +37,7 @@ export const checkAuthSession = createAsyncThunk(
 
 export const loginUser = createAsyncThunk(
   'auth/login',
-  async (
-    credentials: { email: string; password: string },
-    { rejectWithValue }
-  ) => {
+  async (credentials: { email: string; password: string }, { rejectWithValue }) => {
     try {
       const response = await authApi.login(credentials);
       setAccessToken(response.data.accessToken);
@@ -83,26 +80,20 @@ export const googleLoginUser = createAsyncThunk(
   }
 );
 
-export const logoutUser = createAsyncThunk(
-  'auth/logout',
-  async (_, { rejectWithValue }) => {
-    try {
-      await authApi.logout();
-      setAccessToken(null);
-    } catch (error: any) {
-      return rejectWithValue(error.message);
-    }
+export const logoutUser = createAsyncThunk('auth/logout', async (_, { rejectWithValue }) => {
+  try {
+    await authApi.logout();
+    setAccessToken(null);
+  } catch (error: any) {
+    return rejectWithValue(error.message);
   }
-);
+});
 
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setCredentials: (
-      state,
-      action: PayloadAction<{ user: User; accessToken: string }>
-    ) => {
+    setCredentials: (state, action: PayloadAction<{ user: User; accessToken: string }>) => {
       state.user = action.payload.user;
       state.accessToken = action.payload.accessToken;
       state.isAuthenticated = true;
@@ -197,13 +188,12 @@ const authSlice = createSlice({
       });
 
     // logoutUser
-    builder
-      .addCase(logoutUser.fulfilled, (state) => {
-        state.user = null;
-        state.accessToken = null;
-        state.isAuthenticated = false;
-        state.isLoading = false;
-      });
+    builder.addCase(logoutUser.fulfilled, (state) => {
+      state.user = null;
+      state.accessToken = null;
+      state.isAuthenticated = false;
+      state.isLoading = false;
+    });
   },
 });
 

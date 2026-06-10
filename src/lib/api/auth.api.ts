@@ -4,7 +4,6 @@ import { AuthResponse, User } from '@/types';
 import { signInWithGoogle, signOutFromFirebase } from '@/lib/firebase';
 
 export const authApi = {
-
   register: async (data: {
     name: string;
     email: string;
@@ -15,10 +14,7 @@ export const authApi = {
     return response.data;
   },
 
-  login: async (data: {
-    email: string;
-    password: string;
-  }): Promise<AuthResponse> => {
+  login: async (data: { email: string; password: string }): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>('/auth/login', data);
     return response.data;
   },

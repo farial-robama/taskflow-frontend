@@ -1,5 +1,12 @@
 // src/components/analytics/OverviewCards.tsx
-import { TrendingUp, TrendingDown, CheckCircle, Clock, AlertTriangle, BarChart3 } from 'lucide-react';
+import {
+  TrendingUp,
+  TrendingDown,
+  CheckCircle,
+  Clock,
+  AlertTriangle,
+  BarChart3,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/Skeleton';
 
@@ -34,33 +41,33 @@ export function OverviewCards({ data, isLoading }: OverviewCardsProps) {
 
   const cards = [
     {
-      label:   'Total Tasks',
-      value:   data?.totalTasks ?? 0,
-      icon:    BarChart3,
-      color:   'text-indigo-600 bg-indigo-50 dark:bg-indigo-500/10',
-      trend:   null,
+      label: 'Total Tasks',
+      value: data?.totalTasks ?? 0,
+      icon: BarChart3,
+      color: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-500/10',
+      trend: null,
     },
     {
-      label:   'Completed',
-      value:   data?.completedTasks ?? 0,
-      icon:    CheckCircle,
-      color:   'text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10',
-      trend:   data?.completedTrend,
+      label: 'Completed',
+      value: data?.completedTasks ?? 0,
+      icon: CheckCircle,
+      color: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10',
+      trend: data?.completedTrend,
       trendLabel: 'vs last week',
     },
     {
-      label:   'Completion Rate',
-      value:   `${data?.completionRate ?? 0}%`,
-      icon:    TrendingUp,
-      color:   'text-blue-600 bg-blue-50 dark:bg-blue-500/10',
-      trend:   null,
+      label: 'Completion Rate',
+      value: `${data?.completionRate ?? 0}%`,
+      icon: TrendingUp,
+      color: 'text-blue-600 bg-blue-50 dark:bg-blue-500/10',
+      trend: null,
     },
     {
-      label:   'Overdue',
-      value:   data?.overdueTasks ?? 0,
-      icon:    AlertTriangle,
-      color:   'text-red-500 bg-red-50 dark:bg-red-500/10',
-      trend:   null,
+      label: 'Overdue',
+      value: data?.overdueTasks ?? 0,
+      icon: AlertTriangle,
+      color: 'text-red-500 bg-red-50 dark:bg-red-500/10',
+      trend: null,
     },
   ];
 
@@ -78,10 +85,12 @@ export function OverviewCards({ data, isLoading }: OverviewCardsProps) {
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mb-1">{value}</p>
           {trend !== null && trend !== undefined && (
-            <div className={cn(
-              'flex items-center gap-1 text-xs font-medium',
-              trend >= 0 ? 'text-emerald-600' : 'text-red-500'
-            )}>
+            <div
+              className={cn(
+                'flex items-center gap-1 text-xs font-medium',
+                trend >= 0 ? 'text-emerald-600' : 'text-red-500'
+              )}
+            >
               {trend >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
               {Math.abs(trend)}% {trendLabel}
             </div>

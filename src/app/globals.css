@@ -7,60 +7,66 @@
 @layer base {
   :root {
     /* Background colors */
-    --bg-primary:   #ffffff;
+    --bg-primary: #ffffff;
     --bg-secondary: #f8fafc;
-    --bg-tertiary:  #f1f5f9;
-    --bg-elevated:  #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --bg-elevated: #ffffff;
 
     /* Border colors */
     --border-default: #e2e8f0;
-    --border-strong:  #cbd5e1;
+    --border-strong: #cbd5e1;
 
     /* Text colors */
-    --text-primary:   #0f172a;
+    --text-primary: #0f172a;
     --text-secondary: #475569;
-    --text-tertiary:  #94a3b8;
-    --text-disabled:  #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-disabled: #cbd5e1;
 
     /* Brand */
-    --brand-primary:  #6366f1;
-    --brand-hover:    #4f46e5;
+    --brand-primary: #6366f1;
+    --brand-hover: #4f46e5;
 
     /* Status */
-    --status-todo:       #94a3b8;
+    --status-todo: #94a3b8;
     --status-inprogress: #f59e0b;
-    --status-review:     #a855f7;
-    --status-done:       #10b981;
+    --status-review: #a855f7;
+    --status-done: #10b981;
 
     /* Sidebar */
     --sidebar-width: 260px;
   }
 
   .dark {
-    --bg-primary:   #0f172a;
+    --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
-    --bg-tertiary:  #162032;
-    --bg-elevated:  #1e293b;
+    --bg-tertiary: #162032;
+    --bg-elevated: #1e293b;
 
     --border-default: #1e293b;
-    --border-strong:  #334155;
+    --border-strong: #334155;
 
-    --text-primary:   #f8fafc;
+    --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
-    --text-tertiary:  #475569;
-    --text-disabled:  #334155;
+    --text-tertiary: #475569;
+    --text-disabled: #334155;
 
     --brand-primary: #818cf8;
-    --brand-hover:   #6366f1;
+    --brand-hover: #6366f1;
   }
 
   /* Smooth dark mode transitions */
   * {
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.1s ease;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.1s ease;
   }
 
   /* Remove default button/input styles */
-  button, input, textarea, select {
+  button,
+  input,
+  textarea,
+  select {
     font-family: inherit;
   }
 
@@ -139,14 +145,30 @@
   }
 
   /* Status badges */
-  .badge-todo        { @apply badge bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300; }
-  .badge-in-progress { @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400; }
-  .badge-review      { @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400; }
-  .badge-done        { @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400; }
+  .badge-todo {
+    @apply badge bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300;
+  }
+  .badge-in-progress {
+    @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
+  }
+  .badge-review {
+    @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400;
+  }
+  .badge-done {
+    @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400;
+  }
 
   /* Priority badges */
-  .badge-low    { @apply badge bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400; }
-  .badge-medium { @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400; }
-  .badge-high   { @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400; }
-  .badge-urgent { @apply badge bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400; }
+  .badge-low {
+    @apply badge bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400;
+  }
+  .badge-medium {
+    @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
+  }
+  .badge-high {
+    @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400;
+  }
+  .badge-urgent {
+    @apply badge bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400;
+  }
 }

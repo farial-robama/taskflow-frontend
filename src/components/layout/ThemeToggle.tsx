@@ -9,8 +9,8 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
   const options = [
-    { value: 'light',  icon: Sun,     label: 'Light mode'  },
-    { value: 'dark',   icon: Moon,    label: 'Dark mode'   },
+    { value: 'light', icon: Sun, label: 'Light mode' },
+    { value: 'dark', icon: Moon, label: 'Dark mode' },
     { value: 'system', icon: Monitor, label: 'System theme' },
   ] as const;
 

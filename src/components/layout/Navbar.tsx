@@ -14,11 +14,10 @@ interface NavbarProps {
 
 export function Navbar({ onSidebarToggle, title }: NavbarProps) {
   const { user } = useAppSelector((state) => state.auth);
-  const [notifCount] = useState(3);  // Will be dynamic in Phase 6
+  const [notifCount] = useState(3); // Will be dynamic in Phase 6
 
   return (
     <header className="sticky top-0 z-10 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 flex items-center px-4 gap-4">
-
       {/* Mobile hamburger */}
       <button
         onClick={onSidebarToggle}
@@ -38,7 +37,10 @@ export function Navbar({ onSidebarToggle, title }: NavbarProps) {
       {/* Search bar */}
       <div className="flex-1 max-w-sm hidden md:block">
         <div className="relative">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <Search
+            size={15}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+          />
           <input
             type="search"
             placeholder="Search tasks, projects..."

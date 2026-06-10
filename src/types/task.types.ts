@@ -1,7 +1,7 @@
 // src/types/task.types.ts
 import { User } from './user.types';
 
-export type TaskStatus   = 'todo' | 'in-progress' | 'review' | 'done';
+export type TaskStatus = 'todo' | 'in-progress' | 'review' | 'done';
 export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent';
 
 export interface Task {

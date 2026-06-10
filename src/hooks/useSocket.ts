@@ -22,9 +22,9 @@ export function useSocket() {
     if (!socketInstance) {
       socketInstance = io(process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:5000', {
         auth: { token },
-        reconnection:        true,
+        reconnection: true,
         reconnectionAttempts: 5,
-        reconnectionDelay:   1000,
+        reconnectionDelay: 1000,
         transports: ['websocket', 'polling'],
       });
 
@@ -58,7 +58,9 @@ export function useSocket() {
 
   const onEvent = useCallback((event: string, handler: (...args: any[]) => void) => {
     socketRef.current?.on(event, handler);
-    return () => { socketRef.current?.off(event, handler); };
+    return () => {
+      socketRef.current?.off(event, handler);
+    };
   }, []);
 
   return {

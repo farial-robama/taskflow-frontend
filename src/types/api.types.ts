@@ -1,4 +1,3 @@
-
 // src/types/api.types.ts
 export interface ApiError {
   success: false;

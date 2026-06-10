@@ -16,8 +16,8 @@ const DEFAULT_WORKSPACE_ID = 'YOUR_WORKSPACE_ID'; // Will be dynamic in Phase 6
 
 export default function TasksPage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [viewMode, setViewMode]               = useState<'list' | 'grid'>('list');
-  const [filters, setFilters]                 = useState<TaskFilters>({
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  const [filters, setFilters] = useState<TaskFilters>({
     workspaceId: DEFAULT_WORKSPACE_ID,
     page: 1,
     limit: 20,
@@ -44,7 +44,12 @@ export default function TasksPage() {
         <div className="flex items-center gap-2">
           {/* View toggle */}
           <div className="flex border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
-            {([['list', LayoutList], ['grid', LayoutGrid]] as const).map(([mode, Icon]) => (
+            {(
+              [
+                ['list', LayoutList],
+                ['grid', LayoutGrid],
+              ] as const
+            ).map(([mode, Icon]) => (
               <button
                 key={mode}
                 onClick={() => setViewMode(mode)}
@@ -75,7 +80,9 @@ export default function TasksPage() {
       {/* Task list */}
       {tasksQuery.isLoading ? (
         <div className="space-y-3">
-          {[...Array(5)].map((_, i) => <SkeletonTaskCard key={i} />)}
+          {[...Array(5)].map((_, i) => (
+            <SkeletonTaskCard key={i} />
+          ))}
         </div>
       ) : tasksQuery.isError ? (
         <div className="text-center py-16 text-slate-500">
@@ -97,7 +104,8 @@ export default function TasksPage() {
           {(tasksQuery.data?.meta?.totalPages ?? 1) > 1 && (
             <div className="flex justify-center gap-2 pt-2">
               <Button
-                variant="outline" size="sm"
+                variant="outline"
+                size="sm"
                 disabled={!tasksQuery.data?.meta?.hasPrevPage}
                 onClick={() => setFilters((p) => ({ ...p, page: (p.page || 1) - 1 }))}
               >
@@ -107,7 +115,8 @@ export default function TasksPage() {
                 Page {filters.page} of {tasksQuery.data?.meta?.totalPages}
               </span>
               <Button
-                variant="outline" size="sm"
+                variant="outline"
+                size="sm"
                 disabled={!tasksQuery.data?.meta?.hasNextPage}
                 onClick={() => setFilters((p) => ({ ...p, page: (p.page || 1) + 1 }))}
               >

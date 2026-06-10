@@ -35,11 +35,7 @@ export function WelcomeBanner({ userName }: WelcomeBannerProps) {
         </div>
 
         <h2 className="text-2xl font-bold mb-1">
-          {greeting},{' '}
-          <span className="text-white">
-            {userName.split(' ')[0]}
-          </span>
-          ! 👋
+          {greeting}, <span className="text-white">{userName.split(' ')[0]}</span>! 👋
         </h2>
 
         <p className="text-indigo-200 text-sm">
@@ -48,12 +44,10 @@ export function WelcomeBanner({ userName }: WelcomeBannerProps) {
 
         <div className="mt-4 flex items-center gap-3">
           <div className="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-1.5 text-sm">
-            <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
-            2 overdue
+            <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />2 overdue
           </div>
           <div className="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-1.5 text-sm">
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-            3 due today
+            <span className="w-2 h-2 rounded-full bg-amber-400" />3 due today
           </div>
         </div>
       </div>

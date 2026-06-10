@@ -15,7 +15,5 @@ export interface User {
   lastSeen: string;
   createdAt: string;
   updatedAt: string;
-  avatarUrl?: string;  // virtual field from backend
+  avatarUrl?: string; // virtual field from backend
 }
-
-
