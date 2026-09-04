@@ -1,38 +1,47 @@
 /* src/app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* === CSS Variables for Design System === */
+/* === Register custom colors so Tailwind utilities like bg-primary-600 exist === */
+@theme {
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* === App-level design tokens (plain CSS vars, not Tailwind utilities) === */
 @layer base {
   :root {
-    /* Background colors */
     --bg-primary: #ffffff;
     --bg-secondary: #f8fafc;
     --bg-tertiary: #f1f5f9;
     --bg-elevated: #ffffff;
 
-    /* Border colors */
     --border-default: #e2e8f0;
     --border-strong: #cbd5e1;
 
-    /* Text colors */
     --text-primary: #0f172a;
     --text-secondary: #475569;
     --text-tertiary: #94a3b8;
     --text-disabled: #cbd5e1;
 
-    /* Brand */
     --brand-primary: #6366f1;
     --brand-hover: #4f46e5;
 
-    /* Status */
     --status-todo: #94a3b8;
     --status-inprogress: #f59e0b;
     --status-review: #a855f7;
     --status-done: #10b981;
 
-    /* Sidebar */
     --sidebar-width: 260px;
   }
 
@@ -54,7 +63,6 @@
     --brand-hover: #6366f1;
   }
 
-  /* Smooth dark mode transitions */
   * {
     transition:
       background-color 0.2s ease,
@@ -62,7 +70,6 @@
       color 0.1s ease;
   }
 
-  /* Remove default button/input styles */
   button,
   input,
   textarea,
@@ -70,7 +77,6 @@
     font-family: inherit;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -86,89 +92,88 @@
     background: var(--text-tertiary);
   }
 
-  /* Selection */
   ::selection {
     background: rgba(99, 102, 241, 0.2);
     color: #4f46e5;
   }
 }
 
-/* === Component Utilities === */
-@layer components {
-  /* Card style */
-  .card {
-    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-card;
-  }
+/* === Component Utilities ===
+   Tailwind v4: @apply can only resolve registered utilities. A class defined
+   with plain CSS inside @layer components (e.g. .btn { ... }) is NOT
+   registered, so @apply btn from another rule fails with
+   "unknown utility class `btn`". @utility registers the class as a real
+   utility so it can be reused via @apply and combined with variants
+   (hover:, dark:, etc). Base classes (btn, badge) are defined first so the
+   variants below can @apply them. */
 
-  /* Input base style */
-  .input-base {
-    @apply w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-600
-           bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100
-           rounded-lg outline-none transition-all duration-150
-           placeholder:text-slate-400 dark:placeholder:text-slate-500
-           focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500
-           disabled:opacity-50 disabled:cursor-not-allowed;
-  }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium
+         rounded-lg transition-all duration-150 cursor-pointer disabled:opacity-50
+         disabled:cursor-not-allowed select-none;
+}
 
-  /* Button base */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium
-           rounded-lg transition-all duration-150 cursor-pointer disabled:opacity-50
-           disabled:cursor-not-allowed select-none;
-  }
+@utility badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-md;
+}
 
-  .btn-primary {
-    @apply btn bg-primary-600 hover:bg-primary-700 text-white shadow-sm;
-  }
+@utility card {
+  @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-card;
+}
 
-  .btn-secondary {
-    @apply btn bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600
-           text-slate-700 dark:text-slate-200;
-  }
+@utility input-base {
+  @apply w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-600
+         bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100
+         rounded-lg outline-none transition-all duration-150
+         placeholder:text-slate-400 dark:placeholder:text-slate-500
+         focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
 
-  .btn-outline {
-    @apply btn border border-slate-200 dark:border-slate-600 hover:bg-slate-50
-           dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200;
-  }
+@utility btn-primary {
+  @apply btn bg-primary-600 hover:bg-primary-700 text-white shadow-sm;
+}
 
-  .btn-ghost {
-    @apply btn hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400;
-  }
+@utility btn-secondary {
+  @apply btn bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600
+         text-slate-700 dark:text-slate-200;
+}
 
-  .btn-danger {
-    @apply btn bg-red-500 hover:bg-red-600 text-white;
-  }
+@utility btn-outline {
+  @apply btn border border-slate-200 dark:border-slate-600 hover:bg-slate-50
+         dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200;
+}
 
-  /* Badge styles */
-  .badge {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-md;
-  }
+@utility btn-ghost {
+  @apply btn hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400;
+}
 
-  /* Status badges */
-  .badge-todo {
-    @apply badge bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300;
-  }
-  .badge-in-progress {
-    @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
-  }
-  .badge-review {
-    @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400;
-  }
-  .badge-done {
-    @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400;
-  }
+@utility btn-danger {
+  @apply btn bg-red-500 hover:bg-red-600 text-white;
+}
 
-  /* Priority badges */
-  .badge-low {
-    @apply badge bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400;
-  }
-  .badge-medium {
-    @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
-  }
-  .badge-high {
-    @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400;
-  }
-  .badge-urgent {
-    @apply badge bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400;
-  }
+@utility badge-todo {
+  @apply badge bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300;
+}
+@utility badge-in-progress {
+  @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
+}
+@utility badge-review {
+  @apply badge bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400;
+}
+@utility badge-done {
+  @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400;
+}
+
+@utility badge-low {
+  @apply badge bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400;
+}
+@utility badge-medium {
+  @apply badge bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400;
+}
+@utility badge-high {
+  @apply badge bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400;
+}
+@utility badge-urgent {
+  @apply badge bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400;
 }

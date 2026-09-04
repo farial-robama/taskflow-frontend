@@ -9,6 +9,15 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   isSessionLoading: boolean;
+  // Set when checkAuthSession fails for a reason OTHER than "you're not
+  // logged in" (429 rate limited, 5xx, network error/timeout). Kept
+  // separate from isAuthenticated so the dashboard layout can show a
+  // retry state instead of redirecting to /login — redirecting on a
+  // transient failure sends you to /login while your refresh-token
+  // cookie is still valid, middleware bounces you straight back to
+  // /dashboard, and the resulting loop is what kept re-triggering the
+  // rate limit in the first place.
+  sessionCheckError: string | null;
   error: string | null;
 }
 
@@ -18,8 +27,14 @@ const initialState: AuthState = {
   isAuthenticated: false,
   isLoading: false, // ← was true, now false
   isSessionLoading: true, // ← new flag for startup session check
+  sessionCheckError: null,
   error: null,
 };
+
+interface CheckSessionRejection {
+  definitive: boolean; // true only for a real 401 ("you are not logged in")
+  message: string;
+}
 
 export const checkAuthSession = createAsyncThunk(
   'auth/checkSession',
@@ -29,8 +44,25 @@ export const checkAuthSession = createAsyncThunk(
       setAccessToken(accessToken);
       const user = await authApi.getMe();
       return { user, accessToken };
-    } catch {
-      return rejectWithValue(null);
+    } catch (error: any) {
+      const status = error?.response?.status;
+
+      // Only a definitive 401 means "you are not logged in". Everything
+      // else — 429 rate limited, 5xx, timeout, no response at all — is
+      // transient and must NOT be treated as a logout.
+      if (status === 401) {
+        return rejectWithValue({
+          definitive: true,
+          message: 'Session expired',
+        } as CheckSessionRejection);
+      }
+
+      const message =
+        status === 429
+          ? 'Too many requests — please wait a moment and try again.'
+          : 'Could not verify your session. Please try again.';
+
+      return rejectWithValue({ definitive: false, message } as CheckSessionRejection);
     }
   }
 );
@@ -99,6 +131,7 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
       state.isLoading = false;
       state.isSessionLoading = false;
+      state.sessionCheckError = null;
       state.error = null;
     },
     logout: (state) => {
@@ -107,6 +140,7 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.isLoading = false;
       state.isSessionLoading = false;
+      state.sessionCheckError = null;
       state.error = null;
       setAccessToken(null);
     },
@@ -124,16 +158,28 @@ const authSlice = createSlice({
     builder
       .addCase(checkAuthSession.pending, (state) => {
         state.isSessionLoading = true;
+        state.sessionCheckError = null;
       })
       .addCase(checkAuthSession.fulfilled, (state, action) => {
         state.user = action.payload.user;
         state.accessToken = action.payload.accessToken;
         state.isAuthenticated = true;
         state.isSessionLoading = false;
+        state.sessionCheckError = null;
       })
-      .addCase(checkAuthSession.rejected, (state) => {
+      .addCase(checkAuthSession.rejected, (state, action) => {
         state.isSessionLoading = false;
-        state.isAuthenticated = false;
+        const payload = action.payload as CheckSessionRejection | undefined;
+
+        if (payload?.definitive) {
+          // Real 401 — you are actually not logged in.
+          state.isAuthenticated = false;
+          state.sessionCheckError = null;
+        } else {
+          // Transient failure — leave isAuthenticated untouched (don't force
+          // a logout/redirect) and surface a retryable error instead.
+          state.sessionCheckError = payload?.message || 'Could not verify your session.';
+        }
       });
 
     // loginUser

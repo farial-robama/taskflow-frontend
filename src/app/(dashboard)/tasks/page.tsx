@@ -4,32 +4,59 @@
 import { useState, useCallback } from 'react';
 import { Plus, LayoutList, LayoutGrid } from 'lucide-react';
 import { useTasks } from '@/hooks/useTasks';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { TaskList } from '@/components/tasks/TaskList';
 import { TaskFiltersBar } from '@/components/tasks/TaskFiltersBar';
 import { TaskFormModal } from '@/components/tasks/TaskFormModal';
 import { Button } from '@/components/ui';
 import { SkeletonTaskCard } from '@/components/ui/Skeleton';
+import { NoWorkspaceState } from '@/components/workspace/NoWorkspaceState';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { TaskFilters } from '@/types/task.types';
 
-const DEFAULT_WORKSPACE_ID = 'YOUR_WORKSPACE_ID'; // Will be dynamic in Phase 6
-
 export default function TasksPage() {
+  const {
+    workspaceId,
+    isLoading: isWorkspaceLoading,
+    isError: isWorkspaceError,
+    refetch: refetchWorkspace,
+  } = useWorkspace();
+
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
-  const [filters, setFilters] = useState<TaskFilters>({
-    workspaceId: DEFAULT_WORKSPACE_ID,
+  const [filters, setFilters] = useState<Omit<TaskFilters, 'workspaceId'>>({
     page: 1,
     limit: 20,
   });
   const [searchInput, setSearchInput] = useState('');
   const debouncedSearch = useDebounce(searchInput, 400);
 
-  const tasksQuery = useTasks({ ...filters, search: debouncedSearch });
+  // NOTE: this fires once with workspaceId '' during the brief window before
+  // useWorkspace resolves. We never render tasksQuery's result in that window
+  // (see the early returns below), so the throwaway request is harmless.
+  const tasksQuery = useTasks({
+    ...filters,
+    workspaceId: workspaceId ?? '',
+    search: debouncedSearch,
+  });
 
   const handleFilterChange = useCallback((newFilters: Partial<TaskFilters>) => {
     setFilters((prev) => ({ ...prev, ...newFilters, page: 1 }));
   }, []);
+
+  if (isWorkspaceLoading) {
+    return (
+      <div className="space-y-3">
+        {[...Array(5)].map((_, i) => (
+          <SkeletonTaskCard key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (!workspaceId || isWorkspaceError) {
+    return <NoWorkspaceState onRetry={refetchWorkspace} />;
+  }
 
   return (
     <div className="space-y-5 animate-fade-in">
@@ -71,7 +98,7 @@ export default function TasksPage() {
 
       {/* Filter bar */}
       <TaskFiltersBar
-        filters={filters}
+        filters={{ ...filters, workspaceId }}
         searchValue={searchInput}
         onSearchChange={setSearchInput}
         onFilterChange={handleFilterChange}
@@ -98,7 +125,7 @@ export default function TasksPage() {
           <TaskList
             tasks={tasksQuery.data?.tasks ?? []}
             viewMode={viewMode}
-            workspaceId={DEFAULT_WORKSPACE_ID}
+            workspaceId={workspaceId}
           />
           {/* Pagination */}
           {(tasksQuery.data?.meta?.totalPages ?? 1) > 1 && (
@@ -129,10 +156,7 @@ export default function TasksPage() {
 
       {/* Create task modal */}
       {showCreateModal && (
-        <TaskFormModal
-          workspaceId={DEFAULT_WORKSPACE_ID}
-          onClose={() => setShowCreateModal(false)}
-        />
+        <TaskFormModal workspaceId={workspaceId} onClose={() => setShowCreateModal(false)} />
       )}
     </div>
   );

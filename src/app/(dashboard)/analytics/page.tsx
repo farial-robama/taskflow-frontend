@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { analyticsApi } from '@/lib/api/analytics.api';
+import { useWorkspace } from '@/hooks/useWorkspace';
 import { OverviewCards } from '@/components/analytics/OverviewCards';
 import { DailyCompletionsChart } from '@/components/analytics/DailyCompletionsChart';
 import { StatusDonutChart } from '@/components/analytics/StatusDonutChart';
@@ -12,36 +13,59 @@ import { WeeklyTrendChart } from '@/components/analytics/WeeklyTrendChart';
 import { MemberProductivityTable } from '@/components/analytics/MemberProductivityTable';
 import { ProductivityScore } from '@/components/analytics/ProductivityScore';
 import { TagCloud } from '@/components/analytics/TagCloud';
-
-const WORKSPACE_ID = 'YOUR_WORKSPACE_ID';
+import { NoWorkspaceState } from '@/components/workspace/NoWorkspaceState';
 
 export default function AnalyticsPage() {
+  const {
+    workspaceId,
+    isLoading: isWorkspaceLoading,
+    isError: isWorkspaceError,
+    refetch: refetchWorkspace,
+  } = useWorkspace();
   const [period, setPeriod] = useState<30 | 60 | 90>(30);
 
   const overview = useQuery({
-    queryKey: ['analytics', 'overview', WORKSPACE_ID],
-    queryFn: () => analyticsApi.getOverview(WORKSPACE_ID),
+    queryKey: ['analytics', 'overview', workspaceId],
+    queryFn: () => analyticsApi.getOverview(workspaceId!),
+    enabled: !!workspaceId,
   });
   const daily = useQuery({
-    queryKey: ['analytics', 'daily', WORKSPACE_ID, period],
-    queryFn: () => analyticsApi.getDailyCompletions(WORKSPACE_ID, period),
+    queryKey: ['analytics', 'daily', workspaceId, period],
+    queryFn: () => analyticsApi.getDailyCompletions(workspaceId!, period),
+    enabled: !!workspaceId,
   });
   const members = useQuery({
-    queryKey: ['analytics', 'members', WORKSPACE_ID],
-    queryFn: () => analyticsApi.getMemberProductivity(WORKSPACE_ID),
+    queryKey: ['analytics', 'members', workspaceId],
+    queryFn: () => analyticsApi.getMemberProductivity(workspaceId!),
+    enabled: !!workspaceId,
   });
   const weekly = useQuery({
-    queryKey: ['analytics', 'weekly', WORKSPACE_ID],
-    queryFn: () => analyticsApi.getWeeklyTrend(WORKSPACE_ID),
+    queryKey: ['analytics', 'weekly', workspaceId],
+    queryFn: () => analyticsApi.getWeeklyTrend(workspaceId!),
+    enabled: !!workspaceId,
   });
   const tags = useQuery({
-    queryKey: ['analytics', 'tags', WORKSPACE_ID],
-    queryFn: () => analyticsApi.getTagUsage(WORKSPACE_ID),
+    queryKey: ['analytics', 'tags', workspaceId],
+    queryFn: () => analyticsApi.getTagUsage(workspaceId!),
+    enabled: !!workspaceId,
   });
   const score = useQuery({
-    queryKey: ['analytics', 'score', WORKSPACE_ID],
-    queryFn: () => analyticsApi.getProductivityScore(WORKSPACE_ID),
+    queryKey: ['analytics', 'score', workspaceId],
+    queryFn: () => analyticsApi.getProductivityScore(workspaceId!),
+    enabled: !!workspaceId,
   });
+
+  if (isWorkspaceLoading) {
+    return (
+      <div className="space-y-6 animate-fade-in">
+        <OverviewCards data={undefined} isLoading />
+      </div>
+    );
+  }
+
+  if (!workspaceId || isWorkspaceError) {
+    return <NoWorkspaceState onRetry={refetchWorkspace} />;
+  }
 
   return (
     <div className="space-y-6 animate-fade-in">

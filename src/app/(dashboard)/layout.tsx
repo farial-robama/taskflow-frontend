@@ -3,7 +3,9 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAppSelector } from '@/store/hooks';
+import { RefreshCw } from 'lucide-react';
+import { useAppSelector, useAppDispatch } from '@/store/hooks';
+import { checkAuthSession } from '@/store/slices/authSlice';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Navbar } from '@/components/layout/Navbar';
 import { usePathname } from 'next/navigation';
@@ -21,18 +23,41 @@ const pageTitles: Record<string, string> = {
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
-  const { isAuthenticated, isLoading } = useAppSelector((state) => state.auth);
+  const dispatch = useAppDispatch();
+  // isSessionLoading tracks the checkAuthSession bootstrap (fired once by
+  // AuthInitializer at the app root). isLoading only tracks login/register
+  // submit state and starts false, so gating on it here meant this guard
+  // fired before the session check had a chance to run at all.
+  //
+  // sessionCheckError is set when the session check fails for a reason
+  // OTHER than "you're not logged in" (429 rate limited, 5xx, network
+  // error). We must NOT redirect to /login in that case — the refresh-token
+  // cookie is still valid, so middleware would just bounce the request
+  // straight back to /dashboard, and that redirect loop is what re-triggers
+  // the rate limit that caused the failure in the first place.
+  const { isAuthenticated, isSessionLoading, sessionCheckError } = useAppSelector(
+    (state) => state.auth
+  );
   const router = useRouter();
 
-  // Auth guard — redirect to login if not authenticated
+  // Auth guard — redirect to login only on a DEFINITIVE logout
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isSessionLoading && !isAuthenticated && !sessionCheckError) {
       router.push('/login');
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isSessionLoading, sessionCheckError, router]);
 
-  if (isLoading) {
+  if (isSessionLoading) {
     return <DashboardSkeleton />;
+  }
+
+  if (sessionCheckError) {
+    return (
+      <SessionCheckErrorState
+        message={sessionCheckError}
+        onRetry={() => dispatch(checkAuthSession())}
+      />
+    );
   }
 
   if (!isAuthenticated) {
@@ -54,6 +79,36 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <main className="flex-1 overflow-y-auto">
           <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">{children}</div>
         </main>
+      </div>
+    </div>
+  );
+}
+
+// Shown when checkAuthSession fails for a transient reason (rate limit,
+// server error, network blip) — never redirects, always retryable.
+function SessionCheckErrorState({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <div className="text-center max-w-sm px-4">
+        <div className="w-14 h-14 bg-amber-50 dark:bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <RefreshCw size={24} className="text-amber-500" />
+        </div>
+        <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1">
+          Couldn&apos;t verify your session
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{message}</p>
+        <button
+          onClick={onRetry}
+          className="px-4 py-2 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
+        >
+          Try again
+        </button>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ThemeProvider } from 'next-themes';
 import { store } from '@/store';
+import { AuthInitializer } from '@/components/AuthInitializer';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,18 +31,20 @@ const queryClient = new QueryClient({
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange={false}
-          scriptProps={{ 'data-cfasync': 'false' }}
-        >
-          {children}
-        </ThemeProvider>
-        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
-      </QueryClientProvider>
+      <AuthInitializer>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange={false}
+            scriptProps={{ 'data-cfasync': 'false' }}
+          >
+            {children}
+          </ThemeProvider>
+          <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+        </QueryClientProvider>
+      </AuthInitializer>
     </Provider>
   );
 }
